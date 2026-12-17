@@ -148,6 +148,58 @@
   .foot-links a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.95rem;padding:8px 0;min-height:36px;display:inline-flex;align-items:center}
   .foot-links a:hover{color:var(--gold2)}
   .foot-base{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+  /* Cart */
+  footer{padding-bottom:110px}
+  .card-actions .btn-add{flex:1 1 100%;background:var(--navy);color:var(--gold2);border-color:rgba(232,169,28,.55)}
+  .card-actions .btn-add:hover{border-color:var(--gold);background:#18305c}
+  .card-actions .btn-add.added{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+  .cart-fab{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;align-items:center;gap:9px;min-height:54px;padding:12px 18px;border-radius:999px;border:1px solid rgba(232,169,28,.65);background:var(--gold);color:#1a1200;font-family:inherit;font-weight:800;font-size:.98rem;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  .cart-fab:hover{background:var(--gold2)}
+  .cart-fab svg{width:22px;height:22px;flex:none}
+  .cart-count{min-width:26px;height:26px;padding:0 7px;border-radius:999px;background:#1a1200;color:var(--gold2);display:grid;place-items:center;font-size:.85rem;font-weight:800}
+  .cart-count[hidden]{display:none}
+  @keyframes cartBump{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+  .cart-fab.bump{animation:cartBump .35s ease}
+  @media(prefers-reduced-motion:reduce){.cart-fab.bump{animation:none}.cart-drawer,.cart-overlay{transition:none}}
+  .cart-overlay{position:fixed;inset:0;z-index:70;background:rgba(3,6,12,.66);opacity:0;pointer-events:none;transition:opacity .25s}
+  .cart-overlay.open{opacity:1;pointer-events:auto}
+  .cart-drawer{position:fixed;top:0;right:0;z-index:80;width:min(430px,100%);height:100dvh;background:var(--bg2);border-left:1px solid var(--line);box-shadow:-24px 0 60px rgba(0,0,0,.5);transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column}
+  .cart-drawer.open{transform:translateX(0)}
+  .cart-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .cart-head h2{font-size:1.3rem;font-weight:800}
+  .cart-head h2 em{font-style:normal;color:var(--gold)}
+  .cart-close{margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:1.15rem;cursor:pointer;font-family:inherit}
+  .cart-close:hover{border-color:var(--gold);color:var(--gold2)}
+  .cart-items{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+  .cart-empty{color:var(--muted);text-align:center;padding:44px 10px;font-size:1.02rem}
+  .cart-item{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}
+  .cart-item img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:none;background:#f4f1ea}
+  .cart-item-main{flex:1;min-width:0}
+  .cart-item-name{font-weight:800;font-size:.97rem;line-height:1.35;padding-right:26px}
+  .cart-item-meta{color:var(--muted);font-size:.86rem;margin-top:2px}
+  .cart-item-unit{color:var(--muted);font-size:.86rem;margin-top:2px}
+  .cart-item-row{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .qty-ctl{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--card2);padding:3px}
+  .qty-ctl button{width:34px;height:34px;border-radius:999px;border:0;background:transparent;color:var(--ink);font-size:1.1rem;font-weight:800;cursor:pointer;font-family:inherit}
+  .qty-ctl button:hover{background:var(--navy);color:var(--gold2)}
+  .qty-ctl .qty{min-width:28px;text-align:center;font-weight:800}
+  .cart-line-total{margin-left:auto;font-weight:800;color:var(--gold2);font-size:.95rem;text-align:right}
+  .cart-line-total small{display:block;color:var(--muted);font-weight:700;font-size:.82rem}
+  .cart-remove{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:1rem;cursor:pointer;font-family:inherit}
+  .cart-remove:hover{color:#ff8f8f;background:rgba(255,120,120,.1)}
+  .cart-item-wrap{position:relative}
+  .cart-foot{border-top:1px solid var(--line);padding:18px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--bg2)}
+  .cart-total-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800}
+  .cart-total-row .amt{color:var(--gold2);font-size:1.25rem}
+  .cart-total-row.sub{color:var(--muted);font-weight:700;margin-top:2px}
+  .cart-total-row.sub .amt{color:var(--ink);font-size:1.05rem}
+  .cart-note{color:var(--muted);font-size:.88rem;margin-top:6px}
+  .cart-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .cart-actions .btn{width:100%}
+  .cart-clear{align-self:center;background:none;border:0;color:var(--muted);font-family:inherit;font-weight:700;font-size:.92rem;cursor:pointer;padding:8px 12px;min-height:40px}
+  .cart-clear:hover{color:#ff8f8f}
+  .cart-copied{color:var(--gold2);font-size:.9rem;font-weight:700;min-height:1.2em;text-align:center}
+  body.cart-open{overflow:hidden}
 </style>
 </head>
 <body>
@@ -1203,6 +1255,31 @@
   </div>
 </footer>
 
+<button type="button" class="cart-fab" id="cartFab" aria-label="Open cart" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.4a1.6 1.6 0 0 0 1.6 1.2h7.9a1.6 1.6 0 0 0 1.6-1.3L20.5 7H6"/></svg>
+  <span>Cart</span>
+  <span class="cart-count" id="cartCount" hidden>0</span>
+</button>
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="cart-head">
+    <h2 id="cartTitle">Your <em>cart</em></h2>
+    <button type="button" class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot" id="cartFoot" hidden>
+    <div class="cart-total-row"><span>Total</span><span class="amt" id="cartTotalBem">0 BEM</span></div>
+    <div class="cart-total-row sub"><span>or in taka</span><span class="amt" id="cartTotalBdt">৳0</span></div>
+    <p class="cart-note">Courier charge confirmed in DM.</p>
+    <div class="cart-actions">
+      <button type="button" class="btn btn-gold" id="cartCopy">Copy order text</button>
+      <a class="btn btn-ghost" href="https://x.com/nandi19497" target="_blank" rel="noopener">Order via X DM</a>
+      <p class="cart-copied" id="cartCopied" aria-live="polite"></p>
+      <button type="button" class="cart-clear" id="cartClear">Clear cart</button>
+    </div>
+  </div>
+</aside>
+
 <script>
 (function(){
   var entryCopyBtn = document.querySelector('[data-copy-entry]');
@@ -1283,6 +1360,225 @@
       });
     }
   });
+  /* ---------- Cart ---------- */
+  var CART_KEY = 'tapeshop-cart-v1';
+  var cart = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    if (Array.isArray(saved)) {
+      cart = saved.filter(function(it){
+        return it && typeof it.name === 'string' && isFinite(it.bem) && isFinite(it.bdt) && it.qty > 0;
+      });
+    }
+  } catch(e) { cart = []; }
+
+  var fab = document.getElementById('cartFab');
+  var countEl = document.getElementById('cartCount');
+  var drawer = document.getElementById('cartDrawer');
+  var overlay = document.getElementById('cartOverlay');
+  var itemsEl = document.getElementById('cartItems');
+  var footEl = document.getElementById('cartFoot');
+  var totalBemEl = document.getElementById('cartTotalBem');
+  var totalBdtEl = document.getElementById('cartTotalBdt');
+  var copiedEl = document.getElementById('cartCopied');
+
+  function fmtBem(n){ return String(Math.round(n * 100) / 100); }
+  function fmtBdt(n){ return '৳' + Math.round(n).toLocaleString('en-US'); }
+  function cartQty(){ return cart.reduce(function(s, it){ return s + it.qty; }, 0); }
+  function cartBem(){ return cart.reduce(function(s, it){ return s + it.bem * it.qty; }, 0); }
+  function cartBdt(){ return cart.reduce(function(s, it){ return s + it.bdt * it.qty; }, 0); }
+  function saveCart(){
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch(e) {}
+  }
+
+  function renderCart(){
+    var n = cartQty();
+    countEl.textContent = n;
+    countEl.hidden = n === 0;
+    fab.setAttribute('aria-label', n === 0 ? 'Open cart (empty)' : 'Open cart, ' + n + (n === 1 ? ' item' : ' items'));
+    itemsEl.innerHTML = '';
+    if (cart.length === 0) {
+      var empty = document.createElement('p');
+      empty.className = 'cart-empty';
+      empty.textContent = 'Your cart is empty.';
+      itemsEl.appendChild(empty);
+      footEl.hidden = true;
+      return;
+    }
+    footEl.hidden = false;
+    cart.forEach(function(it, idx){
+      var wrap = document.createElement('div');
+      wrap.className = 'cart-item-wrap';
+      var row = document.createElement('div');
+      row.className = 'cart-item';
+      if (it.img) {
+        var img = document.createElement('img');
+        img.src = it.img; img.alt = '';
+        row.appendChild(img);
+      }
+      var main = document.createElement('div');
+      main.className = 'cart-item-main';
+      var name = document.createElement('p');
+      name.className = 'cart-item-name';
+      name.textContent = it.name;
+      main.appendChild(name);
+      var metaBits = [];
+      if (it.variant) metaBits.push(it.variant);
+      metaBits.push('Size: ' + (it.size || 'One size'));
+      if (metaBits.length) {
+        var meta = document.createElement('p');
+        meta.className = 'cart-item-meta';
+        meta.textContent = metaBits.join(' · ');
+        main.appendChild(meta);
+      }
+      var unit = document.createElement('p');
+      unit.className = 'cart-item-unit';
+      unit.textContent = fmtBem(it.bem) + ' BEM · ' + fmtBdt(it.bdt) + ' each';
+      main.appendChild(unit);
+      var rowLine = document.createElement('div');
+      rowLine.className = 'cart-item-row';
+      var ctl = document.createElement('span');
+      ctl.className = 'qty-ctl';
+      var minus = document.createElement('button');
+      minus.type = 'button'; minus.textContent = '−';
+      minus.setAttribute('aria-label', 'Decrease quantity of ' + it.name);
+      minus.addEventListener('click', function(){
+        it.qty -= 1;
+        if (it.qty <= 0) cart.splice(idx, 1);
+        saveCart(); renderCart();
+      });
+      var qty = document.createElement('span');
+      qty.className = 'qty'; qty.textContent = it.qty;
+      var plus = document.createElement('button');
+      plus.type = 'button'; plus.textContent = '+';
+      plus.setAttribute('aria-label', 'Increase quantity of ' + it.name);
+      plus.addEventListener('click', function(){
+        it.qty += 1;
+        saveCart(); renderCart();
+      });
+      ctl.appendChild(minus); ctl.appendChild(qty); ctl.appendChild(plus);
+      rowLine.appendChild(ctl);
+      var line = document.createElement('p');
+      line.className = 'cart-line-total';
+      line.textContent = fmtBem(it.bem * it.qty) + ' BEM';
+      var lineBdt = document.createElement('small');
+      lineBdt.textContent = fmtBdt(it.bdt * it.qty);
+      line.appendChild(lineBdt);
+      rowLine.appendChild(line);
+      main.appendChild(rowLine);
+      row.appendChild(main);
+      var remove = document.createElement('button');
+      remove.type = 'button'; remove.className = 'cart-remove'; remove.textContent = '✕';
+      remove.setAttribute('aria-label', 'Remove ' + it.name + ' from cart');
+      remove.addEventListener('click', function(){
+        cart.splice(idx, 1);
+        saveCart(); renderCart();
+      });
+      wrap.appendChild(row);
+      wrap.appendChild(remove);
+      itemsEl.appendChild(wrap);
+    });
+    totalBemEl.textContent = fmtBem(cartBem()) + ' BEM';
+    totalBdtEl.textContent = fmtBdt(cartBdt());
+  }
+
+  function openCart(){
+    drawer.classList.add('open');
+    overlay.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('cart-open');
+    document.getElementById('cartClose').focus();
+  }
+  function closeCart(){
+    drawer.classList.remove('open');
+    overlay.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('cart-open');
+    fab.focus();
+  }
+  fab.addEventListener('click', openCart);
+  overlay.addEventListener('click', closeCart);
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && drawer.classList.contains('open')) closeCart();
+  });
+  document.getElementById('cartClear').addEventListener('click', function(){
+    cart = [];
+    saveCart(); renderCart();
+  });
+  document.getElementById('cartCopy').addEventListener('click', function(){
+    if (cart.length === 0) return;
+    var lines = cart.map(function(it){
+      var line = '• ' + it.name;
+      if (it.variant) line += ' (' + it.variant + ')';
+      line += ' — Size: ' + (it.size || 'One size');
+      line += ' — ' + fmtBem(it.bem) + ' BEM × ' + it.qty;
+      return line;
+    });
+    var text = 'I want to order from TapeShop:\n' + lines.join('\n') +
+      '\nTotal: ' + fmtBem(cartBem()) + ' BEM (or taka — I will confirm in DM)' +
+      '\nPlease confirm the final price with courier charge. Thank you!';
+    function done(){
+      copiedEl.textContent = 'Copied — now paste it into your X DM.';
+      setTimeout(function(){ copiedEl.textContent = ''; }, 4000);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e) { copiedEl.textContent = text; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  document.querySelectorAll('.card').forEach(function(card){
+    var actions = card.querySelector('.card-actions');
+    if (!actions) return;
+    var addBtn = document.createElement('button');
+    addBtn.type = 'button';
+    addBtn.className = 'btn btn-add';
+    addBtn.textContent = 'Add to cart';
+    actions.insertBefore(addBtn, actions.firstChild);
+    addBtn.addEventListener('click', function(){
+      var name = card.getAttribute('data-product') || 'TapeOut merch';
+      var bem = parseFloat(card.getAttribute('data-bem')) || 0;
+      var bdtEl = card.querySelector('.price-bdt');
+      var bdt = bdtEl ? parseFloat(bdtEl.textContent.replace(/[^0-9.]/g, '')) || 0 : 0;
+      var variant = '';
+      var activeView = card.querySelector('.view-toggle button.active');
+      if (activeView && /navy|black/i.test(activeView.textContent)) {
+        variant = activeView.textContent.trim();
+      }
+      var activeSize = card.querySelector('.size-btn.active');
+      var size = activeSize ? activeSize.textContent.trim() : 'One size';
+      var cardImg = card.querySelector('.card-media img');
+      var imgSrc = cardImg ? cardImg.getAttribute('src') : '';
+      var key = name + '|' + variant + '|' + size;
+      var existing = null;
+      cart.forEach(function(it){ if (it.key === key) existing = it; });
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ key: key, name: name, variant: variant, size: size, bem: bem, bdt: bdt, qty: 1, img: imgSrc });
+      }
+      saveCart(); renderCart();
+      addBtn.textContent = 'Added ✓';
+      addBtn.classList.add('added');
+      fab.classList.remove('bump');
+      void fab.offsetWidth;
+      fab.classList.add('bump');
+      setTimeout(function(){
+        addBtn.textContent = 'Add to cart';
+        addBtn.classList.remove('added');
+      }, 1400);
+    });
+  });
+
+  renderCart();
 })();
 </script>
 </body>
