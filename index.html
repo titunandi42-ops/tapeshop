@@ -66,6 +66,28 @@
     .hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:40px}
     .hero-photo img{aspect-ratio:4/3.4}
   }
+  .giveaway{padding:44px 0 8px}
+  .giveaway-card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(232,169,28,.18),rgba(18,38,74,.72) 52%,var(--card));border:2px solid var(--gold);border-radius:24px;padding:34px;box-shadow:0 22px 55px rgba(0,0,0,.42)}
+  .giveaway-card::after{content:"20";position:absolute;right:22px;top:-28px;font-size:11rem;line-height:1;font-weight:800;color:rgba(245,192,74,.10);pointer-events:none}
+  .giveaway-badge{display:inline-flex;align-items:center;min-height:34px;padding:6px 14px;border-radius:999px;background:var(--gold);color:#1a1200;font-size:.82rem;font-weight:800;letter-spacing:.14em}
+  .giveaway h2{position:relative;z-index:1;margin-top:18px;font-size:clamp(2rem,5vw,3.35rem);line-height:1.05;font-weight:800;max-width:42rem}
+  .giveaway h2 em{font-style:normal;color:var(--gold2)}
+  .giveaway-lead{position:relative;z-index:1;margin-top:14px;color:#d6deee;font-size:clamp(1rem,2.2vw,1.15rem);max-width:44rem}
+  .giveaway-dates{position:relative;z-index:1;margin-top:18px;display:inline-flex;flex-wrap:wrap;gap:6px 10px;padding:10px 14px;border:1px solid rgba(232,169,28,.55);border-radius:12px;background:rgba(7,11,20,.55);color:var(--gold2);font-weight:800}
+  .giveaway-steps{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px;list-style:none;counter-reset:giveaway-step}
+  .giveaway-steps li{background:rgba(7,11,20,.58);border:1px solid var(--line);border-radius:16px;padding:18px;color:#d6deee}
+  .giveaway-steps li::before{counter-increment:giveaway-step;content:counter(giveaway-step);display:grid;place-items:center;width:34px;height:34px;margin-bottom:12px;border-radius:10px;background:var(--gold);color:#1a1200;font-weight:800}
+  .giveaway-steps a{color:var(--gold2);font-weight:800}
+  .giveaway-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .giveaway-note{position:relative;z-index:1;margin-top:16px;color:var(--muted);font-size:.93rem}
+  .giveaway .copied{position:relative;z-index:1;margin-top:8px}
+  @media(max-width:760px){
+    .giveaway{padding-top:32px}
+    .giveaway-card{padding:26px 22px}
+    .giveaway-card::after{font-size:7.5rem;right:8px;top:-18px}
+    .giveaway-steps{grid-template-columns:1fr}
+    .giveaway-actions .btn{flex:1 1 100%}
+  }
   section{padding:56px 0}
   .sec-head{margin-bottom:28px}
   .sec-head h2{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800}
@@ -161,6 +183,28 @@
       </div>
     </div>
   </div>
+
+  <section class="giveaway" id="giveaway" aria-labelledby="giveaway-heading">
+    <div class="wrap">
+      <div class="giveaway-card">
+        <span class="giveaway-badge">GIVEAWAY</span>
+        <h2 id="giveaway-heading">20 Free <em>TapeOut</em> T-Shirts</h2>
+        <p class="giveaway-lead">20 TapeOut t-shirts for 20 builders — free. Show your best TapeOut work and enter by DM. Builders first, always.</p>
+        <p class="giveaway-dates">Entry opens 19 December · Closes 21 December · Winners announced 22 December</p>
+        <ol class="giveaway-steps">
+          <li>Copy the entry text below</li>
+          <li>DM it to <a href="https://x.com/nandi19497" target="_blank" rel="noopener">@nandi19497</a> on X with a link to your best TapeOut work</li>
+          <li>20 builders picked — winners announced 22 December</li>
+        </ol>
+        <div class="giveaway-actions">
+          <a class="btn btn-gold" href="https://x.com/nandi19497" target="_blank" rel="noopener">Enter via X DM</a>
+          <button type="button" class="btn btn-copy" data-copy-entry>Copy entry text</button>
+        </div>
+        <p class="copied" data-entry-copied aria-live="polite"></p>
+        <p class="giveaway-note">One entry per builder. Winners are picked for their work — builders first.</p>
+      </div>
+    </div>
+  </section>
 
   <section id="products">
     <div class="wrap">
@@ -1161,6 +1205,30 @@
 
 <script>
 (function(){
+  var entryCopyBtn = document.querySelector('[data-copy-entry]');
+  var entryNote = document.querySelector('[data-entry-copied]');
+  if(entryCopyBtn){
+    entryCopyBtn.addEventListener('click', function(){
+      var text = 'I want to enter the TapeShop giveaway 🎁\n' +
+        'My best TapeOut work: [paste your link]\n' +
+        '20 free t-shirts for builders. Fingers crossed! 🙏';
+      function done(){
+        if(entryNote){ entryNote.textContent = 'Copied — now paste it into your X DM and add your work link.'; }
+        setTimeout(function(){ if(entryNote) entryNote.textContent=''; }, 5000);
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }
+        catch(e){ if(entryNote) entryNote.textContent = text; }
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
   document.querySelectorAll('.card').forEach(function(card){
     var img = card.querySelector('[data-view-img]');
     var toggle = card.querySelector('.view-toggle');
